@@ -1,0 +1,333 @@
+import random
+
+nome = input("digite seu nome, invocador: ")
+
+print(f"Ola {nome} ")
+classe = input(f"""Escolha sua rota, invocador {nome} (digite o numero) :
+                  
+            1. Guerreiro
+               
+            2. Atirador
+               
+            3. Arcano
+
+            => """)
+
+if classe == "1":
+    classe1 = "Guerreiro"
+
+elif classe == "2":
+    classe1 = "Atirador"
+
+elif classe == "3":
+    classe1 = "Arcano"
+    
+else:
+    print(f"Té doido pae")
+    exit()
+
+if classe1 == 'Guerreiro':
+    personagem = input(f'''Escolha seu personagem:
+                           
+                        1. Galiard: Líder da vanguarda de um reino há muito tempo extinguido, sua armadura é pesada, preta,
+                           com detalhes prateados. Sob ela há um general de cabelos grisalhos e barba por fazer. “Recuar”
+                           não existe em seu vocabulário; ele não mantém a formação, ele é a formação.Carrega consigo uma 
+                           espada longa que viveu tantas histórias ao seu lado — e encerrou muitas também. Foi morto em uma
+                           batalha honrosa; não parou até seu último suspiro. Porém, para ele, a morte não é um fim, e sim 
+                           uma oportunidade. Ouvindo sussurros do pós-vida, ele renasce em um corpo pálido. Agora, com um 
+                           corpo sem fraquezas, busca restaurar a glória de seu reino.
+
+                        2. Eliot: De cabelos louros-escuros e ondulados, usa um tapa-olho por conta do olho perdido, além de
+                           carregar em suas vestes o medalhão bordado de sua família. Seus inimigos o chamam de “Anjo Vermelho”,
+                           pois suas roupas estão sempre manchadas com o sangue daqueles que derrota. Empunha uma lança de
+                           dupla lâmina, e suas enormes cicatrizes são fruto do longo e árduo treinamento necessário para 
+                           manejar sua “Bela Dama”, como chama sua arma. Eliot tem 36 anos, 1,87 m de altura e porte médio; 
+                           seus dentes possuem um pequeno espaço entre os incisivos.
+                           
+                           =>  ''')
+
+elif classe1 == 'Atirador': 
+    personagem = input(f'''Escolha um personagem:
+                           
+                        1. Mérida: De cabelos negros, longos e lisos, possui um olhar fatal que se assemelha ao de um animal. De
+                           pele bronzeada, faz parte de uma tribo isolada do resto do mundo. Tem pouca experiência em batalha, 
+                           porém sua precisão é certeira. Seus pais desejam que ela se case com o filho do chefe de sua vila, embora
+                           esse não seja seu desejo. Sua vida viria a mudar quando o chefe da vila se juntou a um grupo de 
+                           revolucionários conhecido como “Olho do Sol da Meia-Noite”, ou “OSMN”, organização que vem crescendo cada
+                           vez mais. Seu líder é desconhecido, mas rumores dizem que ele é capaz de realizar “disparos de luz”.
+                           Aproveitando essa oportunidade, Mérida juntou-se ao exército da OSMN e logo viria a se destacar por sua 
+                           habilidade nata com o arco.
+
+                        2. Elias: Um jovem visionário de pele escura, olhos castanhos e tranças raiz, carregando consigo a esperança
+                           de um futuro melhor. Busca justiça por seu povo, destruído por um batalhão de um reino que ruiu pela própria 
+                           ambição. Utiliza a arte da arquearia para vingar os seus e destruir seus inimigos, tendo como principal 
+                           objetivo trazer a cabeça de Galiard e libertar seu povo. Seu arco é feito de um material desconhecido; sabe-se 
+                           apenas que, em batalha, dispara um feixe de luz e, logo depois, um inimigo cai. Suas flechas são imbuídas 
+                           com um líquido utilizado por seu povo, cuja única fonte preservada permanece escondida. Periodicamente, Elias 
+                           retorna ao local para relembrar sua antiga vida e banhar suas flechas.”
+
+                           => ''')
+    
+elif classe1 ==  'Arcano':
+    personagem = input(f'''Escolha um personagem:
+                           
+                           
+                        1. Lúcios: Um jovem elegante de aparência doentia, pele pálida e cabelos lisos cuidadosamente penteados para a direita.
+                           Seu olhar vazio e cansado é fruto dos inúmeros traumas acumulados ao longo da vida. Sua origem é desconhecida, e 
+                           aqueles que tentam descobrir sua história acabam sendo “silenciados”. Todos que permanecem sob sua presença sentem
+                           algo que ele chama de “Donzela”. Pessoas de espírito forte o bastante — e azaradas o suficiente para encontrar 
+                           Lúcios — podem acabar tendo visões daquilo que o jovem tanto menciona. Atrás dele habita uma entidade demoníaca de 
+                           aparência grotesca: pele pútrida, braços com múltiplas articulações e ausência da parte inferior do corpo. O rosto 
+                           da criatura é coberto por um pano sujo, preso por correntes marcadas com estranhas escrituras. Lúcios busca 
+                           desesperadamente pela morte, porém ela lhe é negada por conta de sua Donzela.                      
+                      
+                        2. Roxanne: De cabelos alaranjados e cacheados, com sardas espalhadas pelas bochechas, ela se diz amante do 
+                           conhecimento mágico a qualquer custo, mesmo que isso signifique testar suas teorias em seus próprios inimigos.
+                           Vinda de uma sociedade de nômades do gelo, herdou de seus antepassados uma grande aptidão para magia elemental 
+                           de gelo, embora esse nunca tenha sido o caminho que realmente desejou seguir. As artes sombrias sempre a atraíram,
+                           e, graças ao seu tio — um estudioso de magias profanas — teve acesso a esse conhecimento ainda muito jovem. Porém,
+                           seu tio desapareceu misteriosamente durante sua adolescência. Já mais velha, aos 19 anos, a escuridão continuava a 
+                           chamá-la. Após longos anos de procura, Roxanne encontrou as anotações deixadas por seu tio e, a partir delas, 
+                           desenvolveu seu próprio tipo de magia, conhecido como “Umbrocriomancia”. Logo após isso, foi exilada por seu próprio
+                           povo. Ainda assim, manteve-se firme e seguiu em frente sem olhar para trás, em busca de ainda mais conhecimento e 
+                           de seu tio, pois acreditava que ele seria o único capaz de enxergar a beleza que sua nova magia possuía.  
+                           
+                           =>                         ''')
+inimigo =  {
+    'hp': 275,
+    'dmg': 3 * random.randint(1,10),
+    'def': 2 * random.randint(1,3),
+
+}
+
+if classe1 == 'Guerreiro':
+    if personagem  == '1':
+        personagem1 = 'Galiard'
+    
+    elif personagem == '2':
+        personagem1 = 'Eliot'
+
+if classe1 == 'Atirador':
+    if personagem  == '1':
+        personagem1 = 'Mérida'
+
+    elif personagem == '2':
+        personagem1 = 'Elias'
+
+if classe1 == 'Arcano':
+    if personagem  == '1':
+        personagem1 = 'Lúcios'     
+
+    elif personagem == '2':
+        personagem1 = 'Roxanne'
+
+if personagem1 == 'Galiard':
+    personagem2 = {
+        'status' : {
+            'hp_bs' : 300,
+            'dmg_bs': 2 * random.randint(1,5),
+            'def_bs' : 5 * random.randint(1,5),
+            'arma': {
+                'descricao':'espada_longa'  ,
+                'efeito' : 2 * (random.randint(1,20)),},
+            'estamina' : 'ilimitada',
+    },
+
+        'h' : {
+            'h1' : {
+                    'descricao' :'Grito de guerra : Um grito de guerra intimidador, que desestabiliza inimigos, diminui defesa do inimigo',
+                    'efeito' : random.randint(1,5),},
+            
+            'h2': {
+                    'descricao':'Olhar da penitencia: Drena a essência vital de seu inimigo',
+                    'efeito': random.randint (1,3)
+            }
+            }
+   
+    }
+
+elif personagem1 == 'Eliot':
+      personagem2 = {
+        'status' : {
+            'hp_bs' : 225,
+            'dmg_bs': 2 * random.randint(1,5),
+            'def_bs' : 5 * random.randint(1,5),
+            'arma': {
+                'descricao':'Lança'  ,
+                'efeito' : 2 * (random.randint(1,20)),},
+            'estamina' : 10,
+    },
+
+        'h' : {
+            'h1' : {
+                    'descricao' :'Forjado na guerra: Quanto mais sangue ele tirar de seus inimigos, mais sedento ele fica ',
+                    'stacks' : 0,
+                    'm_stacks': 2,
+                    'custo': 2
+                    },
+            
+            'h2': {
+                    'descricao':'A melhor defesa: Ele mamtém a postura enquanto ataca,equilibrando defesa e ataque',
+                    'efeito': random.randint(5,8),
+                    'custo': 3
+            }
+            }
+   
+    }
+
+
+
+
+
+while not inimigo['hp'] <= 0 or not personagem2['status']['hp_bs'] <= 0 :
+    if inimigo['hp'] <= 0:
+                    print(f'Parabéns {nome}!!!, Você derrotou seu inimigo!')
+                    break
+    
+    if personagem2['status']['hp_bs'] <= 0 :
+                    print(f'Não foi dessa vez {nome}, mas tente novamente!!, Você vai conseguir!')
+                    break
+
+    acao = input(f'''Qual será sua próxima ação?:
+             
+                        1. atacar
+                        2. defender
+                        3. usar habilidade
+                 
+                        => ''')
+
+    if personagem1 == 'Galiard':
+        if acao == '1':
+                    inimigo['hp'] -= ( personagem2['status']['dmg_bs'] + personagem2['status']['arma']['efeito'])
+
+        if inimigo['hp'] <= 0:
+            print(f'Parabéns {nome}!!!, Você derrotou seu inimigo!')
+            break
+                    
+        personagem2['status']['hp_bs'] -= inimigo['dmg']
+
+        if personagem2['status']['hp_bs'] <= 0 :
+                    print(f'Não foi dessa vez {nome}, mas tente novamente!!, Você vai conseguir!')
+                    break
+
+
+        elif acao == '2':
+                personagem2['status']['hp_bs'] -= (inimigo['dmg'] - personagem2['status']['def_bs'])
+        
+
+        if acao == '3':
+                ativo = ''
+                while not inimigo['hp'] <= 0 or not personagem2['status']['hp_bs'] <= 0 or ativo != 3: 
+                    if acao == '3':
+                        ativo = input(f'''Escolha uma habilidade:
+                                
+                                    1. {personagem2['h']['h1']['descricao']}
+
+                                    2. {personagem2['h']['h2']['descricao']}
+
+                                    3. < Voltar
+
+                                    => ''')
+                 
+     
+                    if ativo == '1':
+                        inimigo['def'] -= personagem2['h']['h1']['efeito']
+                        personagem2['status']['hp_bs'] -= inimigo['dmg']
+
+                    elif ativo == '2':
+
+                        inimigo['hp'] -= personagem2['h']['h2']['efeito']
+                
+                        personagem2['status']['hp_bs'] += personagem2['h']['h1']['efeito']
+
+                        if inimigo['hp'] <= 0:
+                            print(f'Parabéns {nome}!!!, Você derrotou seu inimigo!')
+                            break
+
+                        personagem2['status']['hp_bs'] -= inimigo['dmg']
+
+                        if personagem2['status']['hp_bs'] <= 0 :
+                                print(f'Não foi dessa vez {nome}, mas tente novamente!!, Você vai conseguir!')
+                                break
+                    
+                    elif ativo == '3':
+                        break
+
+                    print(f'Sua vida é: {personagem2['status']['hp_bs']}')
+                    print(f'A vida do inimigo é: {inimigo["hp"]}')
+
+    
+
+        print(f'Sua vida é: {personagem2['status']['hp_bs']}')
+        print(f'A vida do inimigo é: {inimigo["hp"]}')
+
+
+
+
+
+
+    if personagem1 == 'Eliot':
+        if acao == '1':
+                    inimigo['hp'] -= (personagem2['status']['dmg_bs'] + personagem2['status']['arma']['efeito'])
+
+        if inimigo['hp'] <= 0:
+            print(f'Parabéns {nome}!!!, Você derrotou seu inimigo!')
+            break
+                    
+        personagem2['status']['hp_bs'] -= inimigo['dmg']
+
+        if personagem2['status']['hp_bs'] <= 0 :
+                    print(f'Não foi dessa vez {nome}, mas tente novamente!!, Você vai conseguir!')
+                    break
+
+
+        elif acao == '2':
+                personagem2['status']['hp_bs'] -= (inimigo['dmg'] - personagem2['status']['def_bs'])
+        
+
+        if acao == '3':
+                ativo = ''
+                while not inimigo['hp'] <= 0 or not personagem2['status']['hp_bs'] <= 0 or ativo != 3: 
+                    if acao == '3':
+                        ativo = input(f'''Escolha uma habilidade:
+                                
+                                    1. {personagem2['h']['h1']['descricao']}
+
+                                    2. {personagem2['h']['h2']['descricao']}
+
+                                    3. < Voltar
+
+                                    => ''')
+                 
+     
+                    if ativo == '1':
+                        inimigo['def'] -= personagem2['h']['h1']['efeito']
+                        personagem2['status']['hp_bs'] -= inimigo['dmg']
+
+                    elif ativo == '2':
+
+                        inimigo['hp'] -= personagem2['h']['h2']['efeito']
+                
+                        personagem2['status']['hp_bs'] += personagem2['h']['h1']['efeito']
+
+                        if inimigo['hp'] <= 0:
+                            print(f'Parabéns {nome}!!!, Você derrotou seu inimigo!')
+                            break
+
+                        personagem2['status']['hp_bs'] -= inimigo['dmg']
+
+                        if personagem2['status']['hp_bs'] <= 0 :
+                                print(f'Não foi dessa vez {nome}, mas tente novamente!!, Você vai conseguir!')
+                                break
+                    
+                    elif ativo == '3':
+                        break
+
+                    print(f'Sua vida é: {personagem2['status']['hp_bs']}')
+                    print(f'A vida do inimigo é: {inimigo["hp"]}')
+
+    
+    
+        print(f'Sua vida é: {personagem2['status']['hp_bs']}')
+        print(f'A vida do inimigo é: {inimigo["hp"]}')
+            
