@@ -163,6 +163,7 @@ elif personagem1 == 'Eliot':
                     'descricao' :'Forjado na guerra: Quanto mais sangue ele tirar de seus inimigos, mais sedento ele fica ',
                     'stacks' : 0,
                     'm_stacks': 2,
+                    'efeito': random.randint(3,9),
                     'custo': 2
                     },
             
@@ -269,6 +270,7 @@ while not inimigo['hp'] <= 0 or not personagem2['status']['hp_bs'] <= 0 :
     if personagem1 == 'Eliot':
         if acao == '1':
                     inimigo['hp'] -= (personagem2['status']['dmg_bs'] + personagem2['status']['arma']['efeito'])
+                    personagem2['h']['h1']['stacks'] += 1
 
         if inimigo['hp'] <= 0:
             print(f'Parabéns {nome}!!!, Você derrotou seu inimigo!')
@@ -289,39 +291,61 @@ while not inimigo['hp'] <= 0 or not personagem2['status']['hp_bs'] <= 0 :
                 ativo = ''
                 while not inimigo['hp'] <= 0 or not personagem2['status']['hp_bs'] <= 0 or ativo != 3: 
                     if acao == '3':
+            
                         ativo = input(f'''Escolha uma habilidade:
                                 
                                     1. {personagem2['h']['h1']['descricao']}
+                                       custo: {personagem2['h']['h1']['custo']}
 
                                     2. {personagem2['h']['h2']['descricao']}
+                                       custo: {personagem2['h']['h1']['custo']}
+
+                                    {print(f'Sua estamina atual é {personagem2['status']['estamina']}')}
 
                                     3. < Voltar
 
                                     => ''')
                  
-     
                     if ativo == '1':
-                        inimigo['def'] -= personagem2['h']['h1']['efeito']
-                        personagem2['status']['hp_bs'] -= inimigo['dmg']
+                          
+                        if personagem2['status']['estamina'] >= personagem2['h']['h1']['custo']:
+
+                            personagem2['status']['estamina'] -= personagem2['h']['h1']['custo']
+                            
+                            inimigo['hp'] -= (personagem2['status']['dmg_bs'] + personagem2['status']['arma']['efeito'] + personagem2['h']['h1']['stacks'] * personagem2['h']['h1']['efeito'] )
+                            
+                            if inimigo['hp'] <= 0:
+                                print(f'Parabéns {nome}!!!, Você derrotou seu inimigo!')
+                                break
+
+                            personagem2['status']['hp_bs'] -= inimigo['dmg']
+
+                            if personagem2['status']['hp_bs'] <= 0 :
+                                print(f'Não foi dessa vez {nome}, mas tente novamente!!, Você vai conseguir!')
+                                break
+                            
+                        else:
+                              print(f'Estamina insuficiente')
 
                     elif ativo == '2':
+                        if personagem2['status']['estamina'] >= personagem2['h']['h2']['custo']:
 
-                        inimigo['hp'] -= personagem2['h']['h2']['efeito']
-                
-                        personagem2['status']['hp_bs'] += personagem2['h']['h1']['efeito']
+                            personagem2['status']['estamina'] -= personagem2['h']['h2']['custo']
 
-                        if inimigo['hp'] <= 0:
-                            print(f'Parabéns {nome}!!!, Você derrotou seu inimigo!')
-                            break
+                            inimigo['hp'] -= personagem2['h']['h2']['efeito']
 
-                        personagem2['status']['hp_bs'] -= inimigo['dmg']
+                            if inimigo['hp'] <= 0:
+                                print(f'Parabéns {nome}!!!, Você derrotou seu inimigo!')
+                                break
 
-                        if personagem2['status']['hp_bs'] <= 0 :
+                            personagem2['status']['hp_bs'] -= (inimigo['dmg'] - personagem2['h']['h2']['efeito'])
+
+                            if personagem2['status']['hp_bs'] <= 0 :
                                 print(f'Não foi dessa vez {nome}, mas tente novamente!!, Você vai conseguir!')
                                 break
                     
-                    elif ativo == '3':
-                        break
+                        elif ativo == '3':
+                            break
 
                     print(f'Sua vida é: {personagem2['status']['hp_bs']}')
                     print(f'A vida do inimigo é: {inimigo["hp"]}')
