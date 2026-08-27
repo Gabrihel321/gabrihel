@@ -1,0 +1,50 @@
+frutas = []
+contagem = 1
+escolha = ''
+
+while escolha != 'sair':
+
+    escolha = int(input('''O que deseja fazer? 
+    
+                    1. Adicionar uma fruta
+                    2. Trocar uma fruta
+                    3. Sair
+                    
+                    =>  '''))
+
+    if escolha == 1:
+        escolha = 'Adicionar'
+
+    elif escolha == 2:
+        escolha = 'Trocar'
+
+    elif escolha == 3:
+        escolha = 'Sair'
+
+    else:
+        print('Opção não catalogada')
+
+    if escolha == 'Adicionar':
+        fruta = input('Escolha asua fruta: ')
+        frutas.append(fruta)
+
+    if escolha == 'Trocar':
+        for fruta in frutas:
+            print(f'{contagem}. {fruta}')
+
+            contagem += 1
+
+        fruta = int(input('Escolha o número da fruta para trocar: '))
+        fruta -= 1
+        fruta1 = input(' Escreva a fruta que você quer pôr no lugar: ')
+
+        frutas[fruta] = fruta1
+
+        for fruta in frutas:
+            contagem -= 1
+
+    if escolha == 'Sair':
+        break
+
+for fruta in frutas:
+    print(fruta)
